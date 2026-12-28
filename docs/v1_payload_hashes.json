@@ -1,0 +1,12 @@
+{
+  "daily": "fb323a0ef353c2d9565508148c01f9431ab9ac824a4ceae2c21db80fcf564bf2",
+  "national_daily": "b45ecad9853f2fb836f711cb7533ed3ffa53ee0f16fcbc078c69dad9e06cf0d5",
+  "hourly_profile": "11226c055781492884873ae6fea6ebe703a46e4ec190e06d2058aa973eb3f6bb",
+  "national_hourly_profile": "e86f8f9780c8dd969943ab0ee96a0d8f3344c5645e44497b8978507918ba84c5",
+  "interchange_daily": "af73b8e21bef70eb5414dd0a015cde8eecdd0bf1b0d65fff88ae6c0233f160c9",
+  "forecast_daily": "72420663935868bf2547f4b1b83e438fe055dd496dcde96d7cdc79078d66e52f",
+  "forecast_metrics": "9caa048e9dfe793d06233e871538dd037af3ce4cd1af00a329a8a49afa715ac1",
+  "climate": "7e861b55a14ce15b7673dcfe87acdea54381c132d85b21b7d76985c9a896c166",
+  "geojson": "6ac1034eeaf59a432067ed048dc11a166921cf70b21f3ee5f385fc430fab25f4",
+  "meta": "1d10494cedfa7fcbd6898ef7e76b88f2454aa3900a736a4ab87d8100665957ef"
+}

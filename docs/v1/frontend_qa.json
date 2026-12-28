@@ -1,0 +1,223 @@
+{
+  "html_sha256": "5176661e515eddf4a577892782ea8677871555ff10a31b8414a8a9d5539477bf",
+  "n_checks": 43,
+  "passed": 43,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Executive national direct series and 365 complete days",
+      "pass": true,
+      "detail": 365
+    },
+    {
+      "name": "National coincident hourly-average peak",
+      "pass": true,
+      "detail": 106148.66
+    },
+    {
+      "name": "Four vertical KPI sparks and three executive charts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Executive Full HD panels fit first viewport",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Reference 27 UFs, 4 schematic nodes, 8 observed directions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Physical mouse node tooltip in flow layer",
+      "pass": true,
+      "detail": "Norte (N)Geração: 91.814.353 MWhDemanda: 72.810.504 MWhHidro + eólica + solar: 79,9%Posição esquemática"
+    },
+    {
+      "name": "Physical map mouse selection synchronizes global filter",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Interactive directional legend hides actual trace and arrow",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Directional legend restores trace and arrow",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Map zoom narrows axis range",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Map layer load",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Map layer generation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Map layer renewable",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Synchronized 2024 Q1 and NE filters",
+      "pass": true,
+      "detail": 91
+    },
+    {
+      "name": "Real CSV export exact scope",
+      "pass": true,
+      "detail": 91
+    },
+    {
+      "name": "Real map PNG download",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Matrix module renders three charts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Plotly source legend hides series",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Plotly source legend restores series",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Demand module has time, heatmap and peak charts",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Heatmap PNG export",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Territory module map + flow chart and one scoped row",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Individual experimental marginal band",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "National forecast sum has no invalid aggregated band",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Climate limited to matched local sample and three filtered months",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Unavailable climate scope explicit, no fabricated chart",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Simulator slider response and energy preservation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Scenario JSON export exact",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Governance states origin, coverage, author and no telemetry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Expandable compact sidebar",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Sidebar compact restore",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No external network requests in offline desktop",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "No JS/browser console errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "1280×720 no horizontal overflow",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "1280×720 module no overflow",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "768×1024 no horizontal overflow",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "768×1024 module no overflow",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Mobile no horizontal overflow",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Physical touchscreen node detail",
+      "pass": true,
+      "detail": "Norte (N)Geração: 91.814.353 MWhDemanda: 72.810.504 MWhHidro + eólica + solar: 79,9%Posição esquemática"
+    },
+    {
+      "name": "Physical second touch selects node",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Mobile drawer opens",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Mobile simulator no overflow",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Mobile simulator slider and no JS errors",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

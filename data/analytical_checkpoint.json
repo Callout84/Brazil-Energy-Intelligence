@@ -1,0 +1,19 @@
+{
+  "history": {
+    "data/daily.csv": "2d7eb3fc3a70d6bd2e0efe7dd6cdc00b55819f16872a9fe4c2b22f8a395f76f4",
+    "data/national_daily.csv": "ba2f27ae89041898179c87a764c04abd6d84129046fadd8889de8422ce4d54d0",
+    "data/hourly_profile.csv": "e212e5a5ca56b555eae679e6a62623a0645932ba2321307b5c5592cda477686d",
+    "data/national_hourly_profile.csv": "db2bde4db8a9df2aeacc8ed55a6c8460ca11b026d3c5b23bff82d3bd86a11079",
+    "data/interchange_daily.csv": "16a627ff60851a055d52ca4a0290b4c0c75c1473f98a9ceae2a89dbe30f51a2e"
+  },
+  "model": {
+    "data/forecast_daily.csv": "c1b5bdeaf281c49052f420e7753bcbcc19870a6928de72859b46114d46a5e572",
+    "data/forecast_metrics.csv": "f9a82ce6df991bc48cc3d2b7b725f0621c79e33b0bf220dd2caac60f848f9f4a",
+    "data/forecast_backtest.csv": "5e31fe23717260627dee59d4d9a7c3eb66edb03498d1d867d6f9a1c494d35140"
+  },
+  "climate": {
+    "data/inmet_precip_2024.csv": "4037fe2e6f6d922600636d3ea211f258323dfc13fe2c4b22b4405e90eede2535",
+    "data/climate.csv": "31ed4048f14f9e0763beed20bc7dc39caa79a307e0297d8ecf4e13be2fd38717",
+    "data/climate_comparison.json": "4b1086fe5b4b85fcc024db0b0847d5195af73c2936c85aa728ff0ca8e01a424b"
+  }
+}

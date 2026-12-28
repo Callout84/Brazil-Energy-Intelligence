@@ -1,0 +1,427 @@
+{
+  "entry": "index.html",
+  "html_sha256": "5176661e515eddf4a577892782ea8677871555ff10a31b8414a8a9d5539477bf",
+  "passed": 35,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "authoritative SQLite and correct national hourly peak",
+      "pass": true,
+      "detail": {
+        "source": "ONS",
+        "regional_daily": 4384,
+        "national_daily": 1096,
+        "peak": {
+          "date": "2025-02-26",
+          "peak_hour": 14,
+          "peak_load_mw": 106148.66
+        }
+      }
+    },
+    {
+      "name": "36 historical months and distinct subsystem options",
+      "pass": true,
+      "detail": {
+        "months": [
+          "2025-01",
+          "2025-12"
+        ],
+        "region_options": [
+          {
+            "value": "SIN",
+            "text": "SIN · Brasil (agregado ONS)"
+          },
+          {
+            "value": "N",
+            "text": "Norte"
+          },
+          {
+            "value": "NE",
+            "text": "Nordeste"
+          },
+          {
+            "value": "SE",
+            "text": "Sudeste / Centro-Oeste"
+          },
+          {
+            "value": "S",
+            "text": "Sul"
+          }
+        ]
+      }
+    },
+    {
+      "name": "explicit historical, schematic and no live labels",
+      "pass": true,
+      "detail": "real historical / no live / schematic / units"
+    },
+    {
+      "name": "default national KPI and historical trend reconciled to SQL",
+      "pass": true,
+      "detail": {
+        "scope": "SIN",
+        "months": [
+          "2025-01",
+          "2025-12"
+        ],
+        "expected": {
+          "load_mwh": 697374027.37,
+          "generation_mwh": 700413964.3535,
+          "hydro_mwh": 403838408.031,
+          "thermal_mwh": 89381490.0595,
+          "wind_mwh": 115361409.834,
+          "solar_mwh": 91832656.429,
+          "peak_load_mw": 106148.66,
+          "renewable_pct": 87.23876241645162,
+          "days": 365
+        },
+        "kpi": "Geração reportada\n700,41TWh\nQuatro fontes · energia acumulada\n+0,8% vs. período anterior\nSérie histórica\nDemanda acumulada\n697,37TWh\nEnergia demandada no recorte\n+0,6% vs. período anterior\nSérie histórica\nHidro + eólica + solar\n87,2%\nParcela identificada nas quatro fontes\n−0,4 p.p. vs. período anterior\nSérie histórica\nPico de carga · 1h\n106,15GWmed\n26/02/2025 · 14h ONS\n+4,0% vs. período anterior\nSérie histórica"
+      }
+    },
+    {
+      "name": "default source mix shares reconciled to SQL",
+      "pass": true,
+      "detail": {
+        "labels": [
+          "Hidrelétrica",
+          "Eólica",
+          "Solar",
+          "Térmica"
+        ],
+        "sum": 700413.9643535003
+      }
+    },
+    {
+      "name": "desktop 1920×1080 no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "size": [
+          1920,
+          1080
+        ],
+        "scrollWidth": 1920
+      }
+    },
+    {
+      "name": "map zoom in/out/reset actual axis ranges",
+      "pass": true,
+      "detail": {
+        "before": [
+          -78,
+          -30
+        ],
+        "zoom": [
+          -72.72,
+          -35.28
+        ],
+        "out": [
+          -77.9616,
+          -30.0384
+        ]
+      }
+    },
+    {
+      "name": "all four map layers redraw",
+      "pass": true,
+      "detail": "four visible modes"
+    },
+    {
+      "name": "schematic four nodes and real directed ONS flows, no UF allocation",
+      "pass": true,
+      "detail": {
+        "nodes": [
+          "N",
+          "NE",
+          "SE",
+          "S"
+        ],
+        "reference_shapes": 27,
+        "observed_directed_pairs": 8
+      }
+    },
+    {
+      "name": "actual map legend toggles directed corridor and restores",
+      "pass": true,
+      "detail": {
+        "direction": "NE→SE",
+        "before": 8,
+        "hidden": 7,
+        "restored": 8
+      }
+    },
+    {
+      "name": "physical mouse route tooltip actual SQL volume",
+      "pass": true,
+      "detail": {
+        "input": "mouse",
+        "tooltip": "NE → SEFluxo bruto: 37.167.510 MWhDireção observada · recorte histórico"
+      }
+    },
+    {
+      "name": "physical mouse tooltip and click selection",
+      "pass": true,
+      "detail": {
+        "tooltip": "Norte (N)Geração: 91.814.353 MWhDemanda: 72.810.504 MWhHidro + eólica + solar: 79,9%Posição esquemática",
+        "selection": "N"
+      }
+    },
+    {
+      "name": "node buttons select all four subsystems",
+      "pass": true,
+      "detail": {
+        "ids": [
+          "SIN",
+          "N",
+          "NE",
+          "SE",
+          "S"
+        ],
+        "selection": "all four nodes synchronized"
+      }
+    },
+    {
+      "name": "actual Plotly legend toggles and restores",
+      "pass": true,
+      "detail": "actual Plotly legend disables and restores series"
+    },
+    {
+      "name": "filtered regional KPI and trend reconciled to SQLite",
+      "pass": true,
+      "detail": {
+        "scope": "NE",
+        "months": [
+          "2024-01",
+          "2024-03"
+        ],
+        "expected": {
+          "load_mwh": 28958522.201991398,
+          "generation_mwh": 30850606.68866781,
+          "hydro_mwh": 8571659.65831508,
+          "thermal_mwh": 1075839.19742268,
+          "wind_mwh": 15525001.75908472,
+          "solar_mwh": 5678106.07384533,
+          "peak_load_mw": 18156.97199999,
+          "renewable_pct": 96.5127454112017,
+          "days": 91
+        },
+        "kpi": "Geração reportada\n30,85TWh\nQuatro fontes · energia acumulada\n−23,6% vs. período anterior\nSérie histórica\nDemanda acumulada\n28,96TWh\nEnergia demandada no recorte\n−1,0% vs. período anterior\nSérie histórica\nHidro + eólica + solar\n96,5%\nParcela identificada nas quatro fontes\n+0,6 p.p. vs. período anterior\nSérie histórica\nPico de carga · 1h\n18,16GWmed\n08/02/2024 · 10h ONS\n+13,7% vs. período anterior\nSérie histórica"
+      }
+    },
+    {
+      "name": "filtered generation mix shares reconciled to SQLite",
+      "pass": true,
+      "detail": {
+        "labels": [
+          "Hidrelétrica",
+          "Eólica",
+          "Solar",
+          "Térmica"
+        ],
+        "sum": 30850.606688667816
+      }
+    },
+    {
+      "name": "actual CSV download for selected date/region",
+      "pass": true,
+      "detail": {
+        "filename": "CSV",
+        "rows": 91,
+        "columns": [
+          "date",
+          "subsystem_id",
+          "subsystem",
+          "observed_hours",
+          "expected_hours",
+          "complete_day",
+          "load_mwh",
+          "hydro_mwh",
+          "thermal_mwh",
+          "wind_mwh",
+          "solar_mwh",
+          "generation_mwh",
+          "peak_load_mw",
+          "min_load_mw",
+          "load_mean_mw",
+          "peak_hour",
+          "net_interchange_mwh"
+        ]
+      }
+    },
+    {
+      "name": "filtered actual ONS directional corridors",
+      "pass": true,
+      "detail": {
+        "nodes": [
+          "N",
+          "NE",
+          "SE",
+          "S"
+        ],
+        "reference_shapes": 27,
+        "observed_directed_pairs": 4
+      }
+    },
+    {
+      "name": "actual map PNG export",
+      "pass": true,
+      "detail": {
+        "bytes": 85407
+      }
+    },
+    {
+      "name": "filtered 3-month demand heatmap exact observed MWmed",
+      "pass": true,
+      "detail": {
+        "scope": "NE",
+        "cells": 72,
+        "months": [
+          "2024-01",
+          "2024-03"
+        ]
+      }
+    },
+    {
+      "name": "all eight modules and chart render/navigation",
+      "pass": true,
+      "detail": [
+        "executive",
+        "matrix",
+        "demand",
+        "territory",
+        "forecast",
+        "climate",
+        "simulator",
+        "governance"
+      ]
+    },
+    {
+      "name": "scenario adjustments and actual exported JSON",
+      "pass": true,
+      "detail": {
+        "selected": "NE",
+        "generation_conserved_mwh_daily": 339017.6559194266,
+        "demand_change_pct": 17,
+        "thermal_replaced": 4256.067154639171
+      }
+    },
+    {
+      "name": "single subsystem retrospective forecast and marginal interval",
+      "pass": true,
+      "detail": {
+        "scope": "NE",
+        "points": 90,
+        "forecast_trace": "Projeção experimental",
+        "band_note": "Faixa experimental marginal do subsistema. Retroprojeção fixa a partir do corte de 31/12/2025, não atualizada em tempo real nem garantia.",
+        "summary": "Horizonte: 01/01/2026 — 31/03/2026 · Nordeste"
+      }
+    },
+    {
+      "name": "aggregate forecast without adding marginal uncertainty",
+      "pass": true,
+      "detail": {
+        "scope": "SIN",
+        "points": 90,
+        "forecast_trace": "Projeção experimental",
+        "band_note": "SIN: soma das projeções experimentais dos quatro subsistemas; sem faixa agregada. Retroprojeção fixa a partir do corte de 31/12/2025, não atualizada em tempo real.",
+        "summary": "Horizonte: 01/01/2026 — 31/03/2026 · SIN · Brasil"
+      }
+    },
+    {
+      "name": "local INMET climate scatter and non-causal limitation",
+      "pass": true,
+      "detail": {
+        "points_per_trace": 12,
+        "station": "Mirante de Santana - São Paulo (convencional)"
+      }
+    },
+    {
+      "name": "governance historical source and student identity",
+      "pass": true,
+      "detail": "source, licenses, identity, scope and units"
+    },
+    {
+      "name": "tablet 768×1024 no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "size": [
+          768,
+          1024
+        ],
+        "scrollWidth": 768
+      }
+    },
+    {
+      "name": "tablet all eight modules without overflow",
+      "pass": true,
+      "detail": [
+        "executive",
+        "matrix",
+        "demand",
+        "territory",
+        "forecast",
+        "climate",
+        "simulator",
+        "governance"
+      ]
+    },
+    {
+      "name": "mobile 390×844 no horizontal overflow",
+      "pass": true,
+      "detail": {
+        "size": [
+          390,
+          844
+        ],
+        "scrollWidth": 390
+      }
+    },
+    {
+      "name": "physical mobile route tooltip actual SQL volume",
+      "pass": true,
+      "detail": {
+        "input": "touch",
+        "tooltip": "NE → SEFluxo bruto: 37.167.510 MWhDireção observada · recorte histórico"
+      }
+    },
+    {
+      "name": "physical mobile touchscreen node tooltip and synchronized selection",
+      "pass": true,
+      "detail": {
+        "tooltip": "Norte (N)Geração: 91.814.353 MWhDemanda: 72.810.504 MWhHidro + eólica + solar: 79,9%Posição esquemática",
+        "selected": "N"
+      }
+    },
+    {
+      "name": "mobile all eight modules without overflow or drawer issue",
+      "pass": true,
+      "detail": [
+        "executive",
+        "matrix",
+        "demand",
+        "territory",
+        "forecast",
+        "climate",
+        "simulator",
+        "governance"
+      ]
+    },
+    {
+      "name": "zero remote requests during offline browser verification",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "zero JavaScript page errors",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "zero console errors",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "javascript_errors": [],
+  "console_errors": [],
+  "remote_requests_attempted": []
+}

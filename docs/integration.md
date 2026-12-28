@@ -1,0 +1,8 @@
+# Integração com SQLite, Excel, Colab e Power BI
+
+- `data/energy.sqlite`: fatos horários de carga, geração, intercâmbios, dimensões e views documentadas; snapshots analíticos derivados `analytics_*` usados pelo dashboard.
+- CSVs retidos: arquivos originais compactados e seus hashes, dicionários, recortes diários/horários mensais, intercâmbios, forecasts, métricas e estudo climático. Cada grão é documentado. `data/Brazil_Energy_Intelligence.xlsx` contém os recortes analíticos, uma aba mensal regional e aba de definições; os fatos horários de grande volume ficam em SQLite/CSV, não são duplicados desnecessariamente em Excel.
+- Power BI: importe tabelas CSV ou conecte o SQLite via ODBC. Relacione dimensões de data e subsistema **1:N** a fatos de cada grão, sem unir diretamente as tabelas de fatos. Trate SIN reportado como fato/visão separada e não some às quatro regiões. Energia MWh é aditiva ao longo de intervalos completos; MWmed só se agrega com ponderação temporal; pico máximo não se soma entre subsistemas nem intervalos. Use DIVIDE de somas para participações; intervalos ausentes não são zero.
+- Notebook: abra o arquivo em Colab e carregue o ZIP quando solicitado; a fonte é o snapshot retido. O HTML funciona sem servidor Python ou redownload. A publicação estática deverá usar GitHub Pages raiz de `main` após autorização; nenhum deploy público ocorreu.
+
+**Electric Aurora v1.1:** as tabelas, CSVs, SQLite e planilha Excel incluem exatamente os mesmos bytes da v1.0. `python run.py` refaz somente a interface HTML usando SQLite em modo leitura. Os manifestos de dados em `data/` são os checkpoints originais; `docs/v1_1_build_manifest.json` registra a nova interface.

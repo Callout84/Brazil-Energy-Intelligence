@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "source": "ONS historical real",
+  "cutoff": "2025-12-31",
+  "rows": {
+    "daily": 4384,
+    "national_daily": 1096,
+    "hourly_profile": 3456,
+    "national_hourly_profile": 864,
+    "interchange_daily": 8768,
+    "forecast_daily": 360,
+    "forecast_metrics": 36,
+    "forecast_backtest": 3240,
+    "climate": 12
+  },
+  "hashes": {
+    "data/energy.sqlite": "d20aa6fa26e428ba68addf400c53b4d3081cf7e0c94f79ac264c68ed86f0ced1",
+    "index.html": "5176661e515eddf4a577892782ea8677871555ff10a31b8414a8a9d5539477bf",
+    "assets/brazil_uf_display.geojson": "c5fd60c768d4434fcbd4f10b8fe3e61e995ce10f410c10490d89e8179c18e277",
+    "vendor/plotly.min.js": "3baddf12a4f47ac22f006078f95c38b21abd53d1511b80e600a60cf0c52bab6e",
+    "data/daily.csv": "2d7eb3fc3a70d6bd2e0efe7dd6cdc00b55819f16872a9fe4c2b22f8a395f76f4",
+    "data/national_daily.csv": "ba2f27ae89041898179c87a764c04abd6d84129046fadd8889de8422ce4d54d0",
+    "data/hourly_profile.csv": "e212e5a5ca56b555eae679e6a62623a0645932ba2321307b5c5592cda477686d",
+    "data/national_hourly_profile.csv": "db2bde4db8a9df2aeacc8ed55a6c8460ca11b026d3c5b23bff82d3bd86a11079",
+    "data/interchange_daily.csv": "16a627ff60851a055d52ca4a0290b4c0c75c1473f98a9ceae2a89dbe30f51a2e",
+    "data/forecast_daily.csv": "c1b5bdeaf281c49052f420e7753bcbcc19870a6928de72859b46114d46a5e572",
+    "data/forecast_metrics.csv": "f9a82ce6df991bc48cc3d2b7b725f0621c79e33b0bf220dd2caac60f848f9f4a",
+    "data/forecast_backtest.csv": "5e31fe23717260627dee59d4d9a7c3eb66edb03498d1d867d6f9a1c494d35140",
+    "data/climate.csv": "31ed4048f14f9e0763beed20bc7dc39caa79a307e0297d8ecf4e13be2fd38717",
+    "data/Brazil_Energy_Intelligence.xlsx": "0624c0f29be29a3ce40389c0c875ddb5aadf31c1058a589fb1d8ca56ac6ec184"
+  },
+  "publication": "not published"
+}

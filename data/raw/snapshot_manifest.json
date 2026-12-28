@@ -1,0 +1,82 @@
+{
+  "BALANCO_ENERGIA_SUBSISTEMA_2023.csv": {
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2023.csv",
+    "dataset": "balance",
+    "raw_sha256": "806dd64d049af8e1fb6df55be5f74efebc1ae01d90b6258830765ff69feb38d2",
+    "size_bytes": 4530043,
+    "licence": "CC BY (Creative Commons Atribuição, ONS)",
+    "retrieval_date": "2026-12-28"
+  },
+  "INTERCAMBIO_NACIONAL_2023.csv": {
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/INTERCAMBIO_NACIONAL_2023.csv",
+    "dataset": "interchange",
+    "raw_sha256": "18f7f1553293b8127f3b0dc201f70634c7853570bd7b70e65b438fea5ba5fd17",
+    "size_bytes": 1729199,
+    "licence": "CC BY (Creative Commons Atribuição, ONS)",
+    "retrieval_date": "2026-12-28"
+  },
+  "BALANCO_ENERGIA_SUBSISTEMA_2024.csv": {
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2024.csv",
+    "dataset": "balance",
+    "raw_sha256": "cb63c58aa9b0d45e5099471e6c91da3147dd511f2f9950f129f92a4354ca62bb",
+    "size_bytes": 4569407,
+    "licence": "CC BY (Creative Commons Atribuição, ONS)",
+    "retrieval_date": "2026-12-28"
+  },
+  "INTERCAMBIO_NACIONAL_2024.csv": {
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/INTERCAMBIO_NACIONAL_2024.csv",
+    "dataset": "interchange",
+    "raw_sha256": "243f6667679b48c5370f9117ab453ff2fe30f3db76833b2b425d5144134d35fb",
+    "size_bytes": 1732370,
+    "licence": "CC BY (Creative Commons Atribuição, ONS)",
+    "retrieval_date": "2026-12-28"
+  },
+  "BALANCO_ENERGIA_SUBSISTEMA_2025.csv": {
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2025.csv",
+    "dataset": "balance",
+    "raw_sha256": "69c163bca9c02c3ad256dca4ca390fc17922040ce7bb1341f85f0d0e770d2eac",
+    "size_bytes": 4077517,
+    "licence": "CC BY (Creative Commons Atribuição, ONS)",
+    "retrieval_date": "2026-12-28"
+  },
+  "INTERCAMBIO_NACIONAL_2025.csv": {
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/INTERCAMBIO_NACIONAL_2025.csv",
+    "dataset": "interchange",
+    "raw_sha256": "544815bda0fce0fe9aa56f2a42363455d1cbfc7be10954a8eecc07b2347702da",
+    "size_bytes": 1721669,
+    "licence": "CC BY (Creative Commons Atribuição, ONS)",
+    "retrieval_date": "2026-12-28"
+  },
+  "DicionarioDados_Balanco_Energia_Subsistema.json": {
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/DicionarioDados_Balanco_Energia_Subsistema.json",
+    "dataset": "balance_dictionary",
+    "raw_sha256": "b9a2e1ae184e9945b5ecf564ba7bd2407fe44a7bd70e7fda98acb25cfac9464f",
+    "size_bytes": 1286,
+    "licence": "CC BY (Creative Commons Atribuição, ONS)",
+    "retrieval_date": "2026-12-28"
+  },
+  "DicionarioDados_Intercambio_Nacional.json": {
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/DicionarioDados_Intercambio_Nacional.json",
+    "dataset": "interchange_dictionary",
+    "raw_sha256": "e4224d3fc163d018aea689022148945d33ffa232ebf24d17d837048ce11700ce",
+    "size_bytes": 960,
+    "licence": "CC BY (Creative Commons Atribuição, ONS)",
+    "retrieval_date": "2026-12-28"
+  },
+  "DicionarioDados_Balanco_Energia_Subsistema.pdf": {
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/DicionarioDados_Balanco_Energia_Subsistema.pdf",
+    "dataset": "balance_dictionary",
+    "raw_sha256": "cef1b71ee55569f4349e9672271a915b3470782731eef6724ba7c58156e14034",
+    "size_bytes": 129703,
+    "licence": "CC BY (Creative Commons Atribuição, ONS)",
+    "retrieval_date": "2026-12-28"
+  },
+  "DicionarioDados_Intercambio_Nacional.pdf": {
+    "url": "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/DicionarioDados_Intercambio_Nacional.pdf",
+    "dataset": "interchange_dictionary",
+    "raw_sha256": "b3c9941804cdccb6984a7de98bf7d54fda41b82171e2db2c93bd4ec4ee4aa6b5",
+    "size_bytes": 298486,
+    "licence": "CC BY (Creative Commons Atribuição, ONS)",
+    "retrieval_date": "2026-12-28"
+  }
+}

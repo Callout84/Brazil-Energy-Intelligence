@@ -1,0 +1,51 @@
+# Fontes, licenças e compatibilidade
+
+**Consulta e coleta ONS:** 28/12/2026. Este é um retrato histórico fechado de 2023–2025, para estudo; não é telemetria, despacho, medição ao vivo ou aconselhamento de operação da rede.
+
+## Fontes efetivamente incorporadas: ONS
+
+Operador Nacional do Sistema Elétrico (ONS), Portal de Dados Abertos:
+
+1. [Balanço de Energia nos Subsistemas](https://dados.ons.org.br/dataset/balanco-energia-subsistema): carga verificada, geração hidráulica, térmica, eólica e fotovoltaica, intercâmbio líquido, periodicidade horária em MWmed. Abrange N, NE, SE (Sudeste/Centro-Oeste), S e o total SIN divulgado pela fonte. Arquivos anuais de 2023, 2024 e 2025, publicados em CSV UTF-8 separado por ponto e vírgula. [Dicionário oficial PDF](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/DicionarioDados_Balanco_Energia_Subsistema.pdf), versão 1.0 de 02/05/2023, e [JSON](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/DicionarioDados_Balanco_Energia_Subsistema.json).
+2. [Intercâmbios Entre Subsistemas](https://dados.ons.org.br/dataset/intercambio-nacional): intercâmbio verificado de fronteira em MWmed, por par de subsistemas, a cada hora. [Dicionário oficial PDF](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/DicionarioDados_Intercambio_Nacional.pdf), revisão 1.2 de 04/05/2026, e [JSON](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/DicionarioDados_Intercambio_Nacional.json). O PDF documenta que intercâmbio do Sul com países vizinhos não integra essa consulta. Os arquivos 2023–2025 contêm seis campos; o campo programado, acrescido à revisão do dicionário de 2026, não aparece nos snapshots selecionados e não foi estimado.
+
+**Licença:** ambos os catálogos identificam Creative Commons Atribuição (CC BY) e autorizam redistribuição e adaptação com crédito ao ONS e indicação das modificações. O catálogo informa que os registros podem passar por revisões após publicação. A versão numérica da licença não é explicitada no aviso consultado; não presumimos licença diferente ou ausência de obrigações. O pacote inclui os dicionários originais e os CSVs oficiais (recompactados sem alteração de bytes por gzip); os URLs individuais, SHA-256 dos bytes originais, tamanho, data de coleta e licença estão em `data/raw/snapshot_manifest.json`. A origem ONS é identificada nas agregações e no dashboard. Marca e logotipo não são utilizados para sugerir chancela do ONS.
+
+**Alterações aplicadas:** leitura tipada, padronização das etiquetas de subsistemas (códigos originais conservados), referência temporal sem conversão de fuso, estrutura relacional, integração de MWmed por 1 h para MWh, agregações/indicadores, auditorias, visualizações e modelos experimentais próprios. Registros originais permanecem nos arquivos comprimidos. Nenhuma edição de valores observados, interpolação, imputação, criação de registros operacionais reais, associação de valores a usinas ou UFs, previsão oficial ou atribuição de causalidade.
+
+### Downloads oficiais retidos (links verificáveis)
+
+| Ano | Balanço de energia | Intercâmbios entre subsistemas |
+|---|---|---|
+| 2023 | [CSV](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2023.csv) | [CSV](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/INTERCAMBIO_NACIONAL_2023.csv) |
+| 2024 | [CSV](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2024.csv) | [CSV](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/INTERCAMBIO_NACIONAL_2024.csv) |
+| 2025 | [CSV](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/balanco_energia_subsistema_ho/BALANCO_ENERGIA_SUBSISTEMA_2025.csv) | [CSV](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/intercambio_nacional_ho/INTERCAMBIO_NACIONAL_2025.csv) |
+
+### Cobertura verificada e qualidade (recorte fechado)
+
+- 2023: 8.760 horários por subsistema/corredor; 2024 (bissexto): 8.784; 2025: 8.760.
+- Balanço: 131.520 linhas, sendo 105.216 dos quatro subsistemas e 26.304 da série SIN, mantida como agregado separado. 1.096 dias por subsistema/total SIN; 5.480 dias completos incluindo SIN. Os cinco campos de carga/geração e o saldo de intercâmbio não têm nulos neste recorte. Zero chaves duplicadas, horários faltantes e valores negativos em carga/geração.
+- Intercâmbio: 105.216 linhas, quatro pares internos (N→NE, N→SE, NE→SE, SE→S) com valores positivos, negativos ou zero. Zero chaves duplicadas, horários faltantes ou valores ausentes. Um valor negativo indica fluxo no sentido inverso ao par de referência; a verificação empírica está na próxima seção.
+- Os arquivos não trazem UTC offset nem indicação explícita de fuso nos dicionários consultados. Mantivemos `din_instante` e a hora de referência ONS sem reassociação com fusos civis. Todos os 1.096 dias no recorte têm 24 horários; a unidade temporal é 1 h.
+- Agregados SIN: diferença máxima entre a soma regional e o total SIN da fonte de **0,00500004 MWmed** por horário (diferenças de arredondamento; sem somar SIN duas vezes). Pico nacional usa diretamente o máximo da série horária SIN coincidente, jamais soma de picos regionais.
+- A cobertura é a do SIN observado pelo ONS; não representa todos os sistemas isolados, geração atrás do medidor, consumo final do país nem capacidade instalada. Os dados de 2026 foram deliberadamente excluídos para manter anos fechados comparáveis, não afirmamos sua indisponibilidade.
+
+## Direção dos fluxos e limites do mapa
+
+A convenção de sinal dos arquivos é confirmada por cálculo em cada intervalo: saldo doméstico exportador = soma dos fluxos assinados cuja origem é a região menos fluxos assinados cujo destino é a região. Para N, NE e SE, esse saldo coincide com `val_intercambio` do balanço com diferença < 0,000001 MWmed em todos os anos, corroborando a orientação positiva origem→destino. O Sul apresenta diferenças, pois o dicionário de intercâmbios esclarece que ligações com países vizinhos não constam nessa consulta. Não atribuímos o residual a um país específico ou outro fluxo não observado e não tentamos fechar artificialmente a balança.
+
+Para o mapa, somamos a energia horária positiva no sentido de referência e o módulo da negativa no sentido inverso, separadamente (MWh/dia, fluxos brutos direcionais). Assim, um mesmo par pode ter energia nos dois sentidos num dia, em horas distintas; a soma dos dois sentidos não é saldo líquido. O esquema de quatro nós é geográfico apenas para orientação: não desenhamos trajetórias reais, torres, linhas físicas, topologia, capacidade do corredor, disponibilidade ou localização de centrais. A geometria de UFs serve de referência cartográfica, não representa fronteiras elétricas nem alocação de geração por estado.
+
+## Fontes pesquisadas e decisão de integração
+
+| Fonte | Cobertura, frequência e unidades | Licenciamento observado | Decisão desta versão |
+|---|---|---|---|
+| [ANEEL — SIGA](https://dadosabertos.aneel.gov.br/dataset/siga-sistema-de-informacoes-de-geracao-da-aneel), [recurso diário e dicionário](https://dadosabertos.aneel.gov.br/dataset/siga-sistema-de-informacoes-de-geracao-da-aneel/resource/2f65a1b0-19b8-4360-8238-b34ab4693d55) | Cadastro nacional de empreendimentos em múltiplas fases regulatórias, atualização diária e mensal. Potências outorgadas/fiscalizadas em kW, fase, datas, UF/município e coordenadas cadastrais. | ODbL (Open Database License), identificada no catálogo. | Metadados verificados; não importamos o cadastro. Potência de outorga/capacidade não é energia efetivamente gerada. Snapshots atuais misturam fases e não são série horária contemporânea. A integração futura exigiria snapshots históricos, fase operacional, qualidade geográfica e tratamento separado da ODbL. |
+| [EPE — Dados Abertos BEN](https://www.epe.gov.br/pt/publicacoes-dados-abertos/dados-abertos/dados-abertos-do-balan%C3%A7o-energ%C3%A9tico-nacional-ben), [séries históricas](https://www.epe.gov.br/pt/publicacoes-dados-abertos/publicacoes/balanco-energetico-nacional-ben/ben-series-historicas-completas) | Contabilidade energética anual desde 1970; matrizes em mil tep e unidades comerciais, abrangendo energia primária/secundária e diferentes usos. | Portal EPE exibe CC BY 4.0. | Catálogo e unidade verificados; dados anuais e escopo energético diferente não entram no balanço elétrico horário do ONS. Análises comparativas futuras precisariam harmonizar unidade, cobertura e ano de referência; não forçar JOIN. |
+| [INMET — séries históricas anuais](https://portal.inmet.gov.br/dadoshistoricos), [orientações de acesso e qualidade](https://portal.inmet.gov.br/noticias/saiba-como-acessar-os-dados-meteorol%C3%B3gicos-dispon%C3%ADveis-no-site-do-inmet), [BDMEP](https://portal.inmet.gov.br/servicos/bdmep-dados-hist%C3%B3ricos) | Estações meteorológicas; automáticas em UTC, dados brutos horários, convencionais com séries diárias; ausência indicada por sentinela 9999, nulo ou branco. | Portal informa dados públicos/gratuitos; não encontramos licença específica numerada para o conjunto de observações nas páginas consultadas. Não presumir que acesso gratuito equivale a licença aberta de redistribuição. | Qualidade/compatibilidade temporal e espacial avaliadas separadamente na análise climática; não converter uma estação em clima de toda a região elétrica. Não incorporamos clima ao fato horário do ONS nem supomos causalidade. Consulte a documentação climática da versão. |
+
+As consultas acima não significam aquisição integral ou validação de todos os valores dessas fontes auxiliares: apenas ONS compõe a base elétrica de produção deste projeto.
+
+## Reprodução
+
+`python src/data_pipeline.py` recompila SQLite e CSVs analíticos usando os snapshots retidos, sem rede nem geração de dados. Ausência de snapshot interrompe o processamento, exceto se o usuário optar por `--download-missing`, que utiliza os URLs oficiais. Se o portal modificar um arquivo, o hash divergente impede substituição silenciosa da base. Para uma nova edição, documentar e validar as fontes e versionar separadamente.

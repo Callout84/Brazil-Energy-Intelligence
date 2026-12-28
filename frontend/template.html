@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR" data-active-view="executive">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070B19">
+<title>Brazil Energy Intelligence — Energy Control Center · Electric Aurora v1.1 · Histórico ONS</title>
+<style>__CSS__</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div id="app" class="app collapsed">
+ <aside id="rail" class="rail" aria-label="Navegação principal">
+   <div class="rail-brand"><span class="brand-mark"><span data-icon="bolt"></span></span><div class="brand-text"><strong>ENERGY</strong><small>INTELLIGENCE</small></div></div>
+   <button id="collapse-menu" class="rail-toggle" type="button" aria-label="Expandir ou recolher navegação" aria-expanded="false"><span data-icon="chevrons"></span></button>
+   <nav class="nav-items">
+    <button type="button" class="nav-item active" data-view="executive" aria-current="page" title="Visão do sistema"><span data-icon="grid"></span><span class="nav-label">Visão do sistema</span></button>
+    <button type="button" class="nav-item" data-view="matrix" title="Geração e matriz"><span data-icon="layers"></span><span class="nav-label">Geração e matriz</span></button>
+    <button type="button" class="nav-item" data-view="demand" title="Demanda e picos"><span data-icon="wave"></span><span class="nav-label">Demanda e picos</span></button>
+    <button type="button" class="nav-item" data-view="territory" title="Subsistemas e intercâmbio"><span data-icon="network"></span><span class="nav-label">Subsistemas e intercâmbio</span></button>
+    <button type="button" class="nav-item" data-view="forecast" title="Projeções experimentais"><span data-icon="chart"></span><span class="nav-label">Projeções</span></button>
+    <button type="button" class="nav-item" data-view="climate" title="Clima e contextualização"><span data-icon="cloud"></span><span class="nav-label">Clima</span></button>
+    <button type="button" class="nav-item" data-view="simulator" title="Simulador de energia"><span data-icon="sliders"></span><span class="nav-label">Simulador</span></button>
+    <button type="button" class="nav-item" data-view="governance" title="Governança de dados"><span data-icon="shield"></span><span class="nav-label">Governança</span></button>
+   </nav>
+   <div class="rail-tail"><span class="rail-version">V1.1</span><span class="rail-badge" title="Histórico, não telemetria"><span data-icon="database"></span><span class="nav-label">Arquivo local</span></span></div>
+ </aside>
+ <button id="drawer-overlay" aria-label="Fechar menu" type="button" hidden></button>
+ <main id="main" class="main">
+  <header class="main-header">
+   <button id="mobile-menu" type="button" class="icon-btn mobile-menu" aria-label="Abrir navegação" aria-expanded="false"><span data-icon="menu"></span></button>
+   <div class="identity">
+    <div class="eyebrow"><span class="indicator"></span> FUTURE INTELLIGENCE / BRASIL · ELECTRIC AURORA</div>
+    <h1>Energy <em>Control Center</em></h1>
+    <p class="identity-sub">Análise histórica do Sistema Interligado Nacional</p>
+   </div>
+   <div class="header-meta">
+    <span class="historical-badge"><span data-icon="clock"></span> HISTÓRICO · ONS</span>
+    <span id="dataset-time" class="dataset-time">Carregando recorte…</span>
+    <button id="download-csv" class="btn export-btn" type="button"><span data-icon="download"></span><span>CSV</span></button>
+   </div>
+  </header>
+  <section class="filter-strip" aria-label="Filtros globais">
+    <div class="filter-label"><span data-icon="calendar"></span> RECORTE ANALÍTICO</div>
+    <label class="field"><span>De</span><select id="from-month" aria-label="Mês inicial"></select></label>
+    <label class="field"><span>Até</span><select id="to-month" aria-label="Mês final"></select></label>
+    <label class="field scope-field"><span>Subsistema</span><select id="region" aria-label="Subsistema elétrico"></select></label>
+    <button id="reset-filters" type="button" class="btn reset-btn"><span data-icon="refresh"></span><span>Restaurar</span></button>
+    <div class="filter-caption"><span id="filter-summary"></span><span class="inline-muted">Sem atualização ao vivo</span></div>
+  </section>
+  <section id="operational-status" class="status-strip" aria-label="Contexto e integridade do recorte" aria-live="polite"></section>
+
+  <section id="view-executive" class="view" aria-labelledby="executive-title">
+    <h2 class="sr-only" id="executive-title">Visão executiva do sistema</h2>
+    <div class="executive-main">
+      <article class="panel map-panel">
+        <div class="panel-head">
+          <div class="heading-group"><span class="panel-code"><i></i> SIN / TERRITÓRIO</span><h3>Rede elétrica brasileira <small>por subsistema</small></h3></div>
+          <div class="panel-actions"><label class="select-compact"><span class="sr-only">Visualização do mapa</span><select id="map-mode"><option value="flow">Intercâmbio</option><option value="generation">Geração</option><option value="load">Demanda</option><option value="renewable">Renováveis</option></select></label><button id="map-zoom-out" type="button" class="icon-btn" title="Reduzir zoom" aria-label="Reduzir zoom do mapa">−</button><button id="map-zoom-in" type="button" class="icon-btn" title="Ampliar zoom" aria-label="Ampliar zoom do mapa">+</button><button id="map-reset" type="button" class="icon-btn" title="Centralizar mapa" aria-label="Centralizar mapa"><span data-icon="focus"></span></button><button type="button" class="icon-btn" data-chart="chart-exec-map" title="Exportar mapa PNG" aria-label="Exportar mapa PNG"><span data-icon="image"></span></button></div>
+        </div>
+        <div class="map-layout">
+          <div class="map-stage">
+            <div class="map-watermark" aria-hidden="true"><span>BR / SIN</span><small>VISUALIZAÇÃO ESQUEMÁTICA</small></div>
+            <div class="chart map-chart" id="chart-exec-map" role="img" aria-label="Mapa esquemático de quatro subsistemas elétricos. Seleção também disponível nos botões ao lado."></div>
+            <details id="map-flow-overlay" class="map-flow-overlay" hidden><summary>INTERCÂMBIOS · BRUTOS</summary><div id="map-flow-legend" class="map-flow-legend"></div><small>Alternar direção · espessura proporcional a energia observada</small></details>
+            <div class="map-bottom-caption"><span id="map-caption">Geometria ilustrativa, não limites elétricos.</span></div>
+          </div>
+          <aside class="map-context">
+            <div class="mini-label"><span data-icon="network"></span> SUBSISTEMAS SIN</div>
+            <div id="map-node-buttons" class="map-node-buttons"></div>
+            <div class="context-divider"></div>
+            <div class="mini-label">COMPOSIÇÃO DO RECORTE</div>
+            <div id="exec-mix" class="mix-list"></div>
+          </aside>
+        </div>
+      </article>
+      <aside id="kpi-grid" class="kpi-grid" aria-label="Indicadores principais" aria-live="polite"></aside>
+    </div>
+    <div class="executive-lower">
+      <article class="panel exec-trend">
+        <div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> SÉRIE TEMPORAL</span><h3>Geração &amp; demanda</h3></div><button type="button" class="icon-btn" data-chart="chart-exec-trend" aria-label="Exportar gráfico de geração e demanda PNG" title="Exportar PNG"><span data-icon="image"></span></button></div>
+        <div class="chart lower-chart" id="chart-exec-trend" role="img" aria-label="Evolução histórica mensal da geração e demanda em GWh"></div>
+      </article>
+      <article class="panel exec-source">
+        <div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> COMPOSIÇÃO</span><h3>Mix de geração</h3></div><button type="button" class="icon-btn" data-chart="chart-exec-mix" aria-label="Exportar gráfico do mix PNG" title="Exportar PNG"><span data-icon="image"></span></button></div>
+        <div class="chart lower-chart" id="chart-exec-mix" role="img" aria-label="Participação das quatro fontes reportadas pelo ONS"></div>
+      </article>
+      <article class="panel exec-attention">
+        <div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> DIAGNÓSTICO HISTÓRICO</span><h3>Pontos de atenção</h3></div><span class="subtle-badge">NÃO OPERACIONAL</span></div>
+        <div id="executive-insights" class="attention-list"></div>
+        <button type="button" id="quick-open" class="btn accent-btn"><span data-icon="sliders"></span> Explorar cenário energético <span data-icon="arrow"></span></button>
+      </article>
+    </div>
+  </section>
+
+  <section id="view-matrix" class="view" hidden aria-labelledby="matrix-title">
+    <header class="view-header"><div><div class="eyebrow">MATRIZ ELÉTRICA / ONS</div><h2 id="matrix-title">Geração e composição energética</h2><p>Participação relativa às quatro fontes reportadas. Não confundir MWh gerados com potência instalada.</p></div><div id="matrix-summary" class="view-summary"></div></header>
+    <div class="module-grid equal">
+     <article class="panel module-panel"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> TOTAL HISTÓRICO</span><h3>Participação por fonte</h3></div><button class="icon-btn" data-chart="chart-matrix-mix" title="Exportar PNG" aria-label="Exportar mix"><span data-icon="image"></span></button></div><div id="chart-matrix-mix" class="chart module-chart"></div></article>
+     <article class="panel module-panel"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> PERFIL MENSAL</span><h3>Evolução de geração · GWh</h3></div><button class="icon-btn" data-chart="chart-matrix-time" title="Exportar PNG" aria-label="Exportar evolução"><span data-icon="image"></span></button></div><div id="chart-matrix-time" class="chart module-chart"></div></article>
+     <article class="panel module-panel wide"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> CONTRASTE TERRITORIAL</span><h3>Fontes por subsistema</h3></div><button class="icon-btn" data-chart="chart-matrix-region" title="Exportar PNG" aria-label="Exportar comparação territorial"><span data-icon="image"></span></button></div><p class="panel-note">Valores agregados por subsistema elétrico; não há repartição por UF.</p><div id="chart-matrix-region" class="chart module-chart short"></div></article>
+    </div>
+  </section>
+
+  <section id="view-demand" class="view" hidden aria-labelledby="demand-title">
+   <header class="view-header"><div><div class="eyebrow">CARGA / SAZONALIDADE</div><h2 id="demand-title">Demanda, picos e variabilidade</h2><p>Picos representam máximo de carga horária média (MWmed); não são medidas instantâneas. Energia demandada em MWh.</p></div><div id="demand-summary" class="view-summary"></div></header>
+   <div class="module-grid equal">
+    <article class="panel module-panel wide"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> CARGA DIÁRIA</span><h3>Demanda energética e média horária</h3></div><button class="icon-btn" data-chart="chart-demand-time" title="Exportar PNG" aria-label="Exportar demanda"><span data-icon="image"></span></button></div><div id="chart-demand-time" class="chart module-chart"></div></article>
+    <article class="panel module-panel"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> HORA × MÊS</span><h3>Mapa de calor · carga média</h3></div><button class="icon-btn" data-chart="chart-demand-heat" title="Exportar PNG" aria-label="Exportar sazonalidade"><span data-icon="image"></span></button></div><div id="chart-demand-heat" class="chart module-chart tall"></div></article>
+    <article class="panel module-panel"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> MAIORES OBSERVAÇÕES</span><h3>Principais picos horários</h3></div><button class="icon-btn" data-chart="chart-demand-peak" title="Exportar PNG" aria-label="Exportar picos"><span data-icon="image"></span></button></div><div id="chart-demand-peak" class="chart module-chart tall"></div></article>
+   </div>
+  </section>
+
+  <section id="view-territory" class="view" hidden aria-labelledby="territory-title">
+   <header class="view-header"><div><div class="eyebrow">TERRITÓRIO / INTERCÂMBIOS</div><h2 id="territory-title">Integração entre subsistemas</h2><p>Fluxos históricos direcionais agregados da ONS; não representam trajetos físicos, linhas individuais ou posicionamento de instalações.</p></div><div id="territory-summary" class="view-summary"></div></header>
+   <div class="module-grid equal">
+    <article class="panel module-panel territory-panel"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> SIN / CONEXÕES</span><h3>Mapa de intercâmbios</h3></div><div class="panel-actions"><button id="territory-zoom-out" class="icon-btn" title="Reduzir zoom" aria-label="Reduzir zoom territorial">−</button><button id="territory-zoom-in" class="icon-btn" title="Ampliar zoom" aria-label="Ampliar zoom territorial">+</button><button class="icon-btn" data-chart="chart-territory-map" title="Exportar PNG" aria-label="Exportar mapa"><span data-icon="image"></span></button></div></div><div id="chart-territory-map" class="chart module-chart territory-chart"></div><p class="panel-note">Nós e setas esquemáticos; volumes históricos brutos por direção.</p></article>
+    <article class="panel module-panel"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> ENERGIA TRANSFERIDA</span><h3>Corredores reportados</h3></div><button class="icon-btn" data-chart="chart-territory-flow" title="Exportar PNG" aria-label="Exportar fluxos"><span data-icon="image"></span></button></div><div id="chart-territory-flow" class="chart module-chart territory-chart"></div></article>
+    <article class="panel wide"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> COMPARAÇÃO</span><h3>Indicadores dos subsistemas</h3></div></div><div class="table-scroll"><table id="territory-table"><thead><tr><th>Subsistema</th><th>Demanda (MWh)</th><th>Geração (MWh)</th><th>Renováveis</th><th>Pico 1h (MWmed)</th><th>Entradas brutas (MWh)</th><th>Saídas brutas (MWh)</th></tr></thead><tbody></tbody></table></div></article>
+   </div>
+  </section>
+
+  <section id="view-forecast" class="view" hidden aria-labelledby="forecast-title">
+   <header class="view-header"><div><div class="eyebrow">DATA SCIENCE / EXPERIMENTOS</div><h2 id="forecast-title">Projeção experimental da demanda</h2><p>Histórico selecionado e retroprojeção fixa pós-corte de 31/12/2025; estimativa estatística educacional, não previsão atual nem operacional do ONS.</p></div><div id="forecast-summary" class="view-summary"></div></header>
+   <div class="module-grid forecast-grid">
+    <article class="panel module-panel wide"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> HISTÓRICO E PROJEÇÃO</span><h3>Demanda (MWh/dia)</h3></div><button class="icon-btn" data-chart="chart-forecast-time" title="Exportar PNG" aria-label="Exportar previsão"><span data-icon="image"></span></button></div><p id="forecast-band-note" class="panel-note"></p><div id="chart-forecast-time" class="chart module-chart tall"></div></article>
+    <article class="panel wide"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> VALIDAÇÃO TEMPORAL</span><h3>Modelos e métricas</h3></div></div><p class="panel-note">MAE e RMSE em MWh/dia. Modelos escolhidos no desenvolvimento, com holdout separado.</p><div class="table-scroll"><table id="forecast-table"><thead><tr><th>Subsistema</th><th>Modelo</th><th>Etapa</th><th>MAE</th><th>RMSE</th><th>Cobertura (%)</th><th>Nº dias</th><th>Selecionado</th></tr></thead><tbody></tbody></table></div></article>
+   </div>
+  </section>
+
+  <section id="view-climate" class="view" hidden aria-labelledby="climate-title">
+   <header class="view-header"><div><div class="eyebrow">CONTEXTO / CLIMA</div><h2 id="climate-title">Clima e variabilidade energética</h2><p>Relações descritivas, condicionadas à cobertura e à escala espacial; não evidenciam causalidade.</p></div></header>
+   <div class="module-grid equal">
+    <article class="panel module-panel"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> PADRÕES HISTÓRICOS</span><h3>Sazonalidade de geração por fonte</h3></div><button class="icon-btn" data-chart="chart-climate-season" title="Exportar PNG" aria-label="Exportar sazonalidade"><span data-icon="image"></span></button></div><div id="chart-climate-season" class="chart module-chart"></div></article>
+    <article class="panel module-panel"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> CRUZAMENTO DE FONTES</span><h3>Relação climática exploratória</h3></div><button class="icon-btn" data-chart="chart-climate-scatter" title="Exportar PNG" aria-label="Exportar relação climática" id="climate-export"><span data-icon="image"></span></button></div><div id="climate-note" class="panel-note"></div><div id="chart-climate-scatter" class="chart module-chart"></div></article>
+   </div>
+  </section>
+
+  <section id="view-simulator" class="view" hidden aria-labelledby="simulator-title">
+   <header class="view-header"><div><div class="eyebrow">CENÁRIO / HIPÓTESES SINTÉTICAS</div><h2 id="simulator-title">Simulador de demanda e diversificação</h2><p>Contabilidade energética hipotética baseada na média diária do recorte histórico. Não determina despacho, potência instalada ou segurança elétrica.</p></div><div id="sim-base" class="view-summary"></div></header>
+   <div class="sim-layout">
+    <article class="panel sim-controls"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> PARÂMETROS DE CENÁRIO</span><h3>Construir hipótese</h3></div></div>
+     <div class="slider-field"><label for="sim-demand">Variação da demanda</label><output id="sim-demand-value">+0%</output><input id="sim-demand" type="range" min="-20" max="20" step="1" value="0"><div class="range-scale"><span>−20%</span><span>+20%</span></div></div>
+     <div class="slider-field"><label for="sim-thermal">Substituição de geração térmica</label><output id="sim-thermal-value">0%</output><input id="sim-thermal" type="range" min="0" max="100" step="1" value="0"><div class="range-scale"><span>0%</span><span>100%</span></div></div>
+     <div class="slider-field"><label for="sim-wind">Parcela eólica da substituição</label><output id="sim-wind-value">50%</output><input id="sim-wind" type="range" min="0" max="100" step="1" value="50"><div class="range-scale"><span>Solar 100%</span><span>Eólica 100%</span></div></div>
+     <div class="sim-action-row"><button id="sim-reset" type="button" class="btn"><span data-icon="refresh"></span> Restaurar</button><button id="sim-export" type="button" class="btn accent-btn"><span data-icon="download"></span> JSON</button></div>
+     <p class="callout muted"><strong>Limitação:</strong> a energia térmica deslocada é distribuída proporcionalmente entre eólica e solar. Não há modelo de capacidade, armazenamento, custos ou rampas. A diferença geração − demanda não significa sobra/deficit operacional, considerando perdas, intercâmbio, cobertura de medição e demais fatores.</p>
+    </article>
+    <div class="sim-analysis">
+     <article class="panel"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> RESULTADOS / MWh POR DIA</span><h3>Base &amp; hipótese</h3></div><span class="subtle-badge">SINTÉTICO</span></div><div id="sim-results" class="sim-results" aria-live="polite"></div></article>
+     <article class="panel module-panel"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> VARIAÇÃO DA MATRIZ</span><h3>Geração média diária</h3></div><button class="icon-btn" data-chart="chart-sim-mix" title="Exportar PNG" aria-label="Exportar cenário"><span data-icon="image"></span></button></div><div id="chart-sim-mix" class="chart module-chart"></div></article>
+    </div>
+   </div>
+  </section>
+
+  <section id="view-governance" class="view" hidden aria-labelledby="gov-title">
+   <header class="view-header"><div><div class="eyebrow">PROVENIÊNCIA / REPRODUTIBILIDADE</div><h2 id="gov-title">Governança e notas metodológicas</h2><p>Dados históricos, modelos experimentais e cenários claramente separados.</p></div></header>
+   <div class="module-grid equal governance-grid">
+    <article class="panel governance-card"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> OFICIAL / ONS</span><h3>Origem e licenciamento</h3></div></div><div id="governance-source" class="gov-body"></div></article>
+    <article class="panel governance-card"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> INTEGRIDADE</span><h3>Cobertura do recorte</h3></div></div><div id="governance-coverage" class="gov-body"></div></article>
+    <article class="panel governance-card"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> UNIDADES</span><h3>Como ler os indicadores</h3></div></div><div class="gov-body"><ul><li><strong>MWmed:</strong> potência média na hora; picos diários representam máximos de médias horárias.</li><li><strong>MWh:</strong> energia acumulada em intervalos de uma hora. 1 GWh = 1.000 MWh.</li><li><strong>SIN:</strong> série nacional reportada diretamente e usada sem somar com os quatro subsistemas.</li><li><strong>Renováveis:</strong> hidrelétrica + eólica + solar / quatro fontes reportadas; a parcela térmica não é desagregada por combustível e pode conter biomassa.</li><li><strong>Intercâmbio:</strong> soma bruta observada por direção; não é mapa físico de linhas.</li><li><strong>Projeções:</strong> resultados experimentais e não previsões oficiais de carga.</li></ul></div></article>
+    <article class="panel governance-card"><div class="panel-head"><div class="heading-group"><span class="panel-code"><i></i> PORTFÓLIO EDUCACIONAL</span><h3>Sobre o autor</h3></div></div><div class="gov-body"><p><strong>Hewerson Francelino — estudante iniciante de Data Science na Alura.</strong></p><p>Em transição de carreira, sem ensino superior e buscando uma primeira oportunidade profissional na área de dados.</p><p>Projeto concebido com participação do autor na definição dos objetivos, validação, decisões visuais e acompanhamento. Desenvolvimento responsável assistido por inteligência artificial, com transparência metodológica e documentação.</p><p>Este não é um sistema operacional, nem ferramenta de decisão sobre redes reais.</p></div></article>
+   </div>
+  </section>
+  <footer class="footer"><span><strong>BRAZIL ENERGY INTELLIGENCE</strong> · V1.1 · PROJETO EDUCACIONAL</span><span>Fonte histórica: ONS · sem telemetria ao vivo</span></footer>
+ </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>__PLOTLY__</script>
+<script>window.ENERGY_DATA=__DATA__;</script>
+<script>__SIMULATOR__</script>
+<script>__APP__</script>
+</body></html>

@@ -1,0 +1,13 @@
+month,station_id,station,precip_mm,subsystem_id,avg_daily_load_mwh,avg_daily_hydro_mwh,days,source_url
+2024-01,83781,Mirante de Santana - São Paulo (convencional),286.6000000000,SE,1085741.9123869706,844267.2983870800,31,https://portal.inmet.gov.br/uploads/BOLETIM-SP_CAPITAL_JAN_2025.pdf#page=1
+2024-02,83781,Mirante de Santana - São Paulo (convencional),231.9000000000,SE,1118346.6689998934,785140.4304283083,29,https://portal.inmet.gov.br/uploads/BOLETIM-SP_CAPITAL_JAN_2025.pdf#page=1
+2024-03,83781,Mirante de Santana - São Paulo (convencional),283.6000000000,SE,1132099.2975482929,781317.0630039993,31,https://portal.inmet.gov.br/uploads/BOLETIM-SP_CAPITAL_JAN_2025.pdf#page=1
+2024-04,83781,Mirante de Santana - São Paulo (convencional),16.6000000000,SE,1096836.4439665596,735420.6076822534,30,https://portal.inmet.gov.br/uploads/BOLETIM-SP_CAPITAL_JAN_2025.pdf#page=1
+2024-05,83781,Mirante de Santana - São Paulo (convencional),61.7000000000,SE,1063606.2413547416,567931.3521294810,31,https://portal.inmet.gov.br/uploads/BOLETIM-SP_CAPITAL_JAN_2025.pdf#page=1
+2024-06,83781,Mirante de Santana - São Paulo (convencional),0.0000000000,SE,994538.1364332293,553348.1867512470,30,https://portal.inmet.gov.br/uploads/BOLETIM-SP_CAPITAL_JAN_2025.pdf#page=1
+2024-07,83781,Mirante de Santana - São Paulo (convencional),68.0000000000,SE,984294.8897095774,527103.9541645064,31,https://portal.inmet.gov.br/uploads/BOLETIM-SP_CAPITAL_JAN_2025.pdf#page=1
+2024-08,83781,Mirante de Santana - São Paulo (convencional),59.0000000000,SE,1009430.4447095824,536598.9409336562,31,https://portal.inmet.gov.br/uploads/BOLETIM-SP_CAPITAL_JAN_2025.pdf#page=1
+2024-09,83781,Mirante de Santana - São Paulo (convencional),15.2000000000,SE,1103394.6798332373,593633.8286132230,30,https://portal.inmet.gov.br/uploads/BOLETIM-SP_CAPITAL_JAN_2025.pdf#page=1
+2024-10,83781,Mirante de Santana - São Paulo (convencional),177.4000000000,SE,1084470.5978708619,590609.0358492358,31,https://portal.inmet.gov.br/uploads/BOLETIM-SP_CAPITAL_JAN_2025.pdf#page=1
+2024-11,83781,Mirante de Santana - São Paulo (convencional),122.5000000000,SE,1059671.3264665571,688341.5016926674,30,https://portal.inmet.gov.br/uploads/BOLETIM-SP_CAPITAL_JAN_2025.pdf#page=1
+2024-12,83781,Mirante de Santana - São Paulo (convencional),231.0000000000,SE,1073533.7685805364,715952.5912297984,31,https://portal.inmet.gov.br/uploads/BOLETIM-SP_CAPITAL_JAN_2025.pdf#page=1

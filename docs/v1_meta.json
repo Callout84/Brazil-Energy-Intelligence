@@ -1,0 +1,122 @@
+{
+  "version": "1.0",
+  "data_type": "real_historical",
+  "source": "ONS — Balanço de Energia nos Subsistemas e Intercâmbios Entre Subsistemas",
+  "license": "CC BY (ver docs/sources.md)",
+  "retrieved": "2026-12-28",
+  "first_date": "2023-01-01",
+  "cutoff": "2025-12-31",
+  "first_month": "2023-01",
+  "last_month": "2025-12",
+  "forecast_start": "2026-01-01",
+  "forecast_end": "2026-03-31",
+  "interchange_available": true,
+  "climate_available": true,
+  "units": {
+    "energy": "MWh",
+    "power": "MWmed (média horária)"
+  },
+  "note": "Histórico oficial do ONS; projeções e simulador experimentais não são monitoramento ao vivo.",
+  "forecast_manifest": {
+    "historic_start": "2023-01-01",
+    "cutoff": "2025-12-31",
+    "horizon_days": 90,
+    "coverage_target_pct": 90,
+    "interval_rule": "absolute-error empirical marginal calibration; no aggregate bands",
+    "selection_metric": "development RMSE by subsystem",
+    "models": {
+      "N": "sazonal_semanal_7d",
+      "NE": "ridge_calendario",
+      "SE": "sazonal_anual_364d",
+      "S": "sazonal_anual_364d"
+    },
+    "blocks": {
+      "development": [
+        "2025-04-06",
+        "2025-07-04"
+      ],
+      "calibration": [
+        "2025-07-05",
+        "2025-10-02"
+      ],
+      "holdout": [
+        "2025-10-03",
+        "2025-12-31"
+      ]
+    },
+    "complete_load_days": {
+      "N": 1096,
+      "NE": 1096,
+      "SE": 1096,
+      "S": 1096
+    },
+    "method": "fixed origin per split, deploy-like 90-day prediction; historical data before origin only"
+  },
+  "climate_comparison": {
+    "period": "2024-01–2024-12",
+    "n_months": 12,
+    "station": "Mirante de Santana, São Paulo, convencional 83781",
+    "subsystem_id": "SE",
+    "unit_precipitation": "mm/month",
+    "unit_energy": "MWh/day (monthly daily mean)",
+    "correlations": {
+      "avg_daily_load_mwh": {
+        "pearson": 0.5465698538336444,
+        "spearman": 0.4265734265734266
+      },
+      "avg_daily_hydro_mwh": {
+        "pearson": 0.7491344221309367,
+        "spearman": 0.6573426573426573
+      }
+    },
+    "limitation": "Local station versus subsystem aggregate, same month only; no hydrologic spatial linkage, seasonality and autocorrelation uncontrolled, no causal/inferential or forecast claim."
+  },
+  "data_manifest": {
+    "period_start": "2023-01-01",
+    "period_end": "2025-12-31",
+    "timezone": "Data/hora de referência ONS; nenhum fuso explícito no dicionário. Não convertida.",
+    "source_licence": "CC BY (ONS, atribuição e alterações documentadas)",
+    "count": {
+      "dim_date": 1096,
+      "dim_subsystem": 5,
+      "fact_hourly": 131520,
+      "fact_interchange_hourly": 105216,
+      "v_daily": 5480,
+      "v_hourly_profile": 4320,
+      "v_interchange_daily": 8768
+    },
+    "complete_days_including_sin": 5480,
+    "db_integrity": "ok",
+    "foreign_key_violations": 0,
+    "source_manifest": "data/raw/snapshot_manifest.json",
+    "exports": {
+      "daily.csv": {
+        "sha256": "2d7eb3fc3a70d6bd2e0efe7dd6cdc00b55819f16872a9fe4c2b22f8a395f76f4",
+        "bytes": 818795
+      },
+      "national_daily.csv": {
+        "sha256": "ba2f27ae89041898179c87a764c04abd6d84129046fadd8889de8422ce4d54d0",
+        "bytes": 232510
+      },
+      "hourly_profile.csv": {
+        "sha256": "e212e5a5ca56b555eae679e6a62623a0645932ba2321307b5c5592cda477686d",
+        "bytes": 157538
+      },
+      "national_hourly_profile.csv": {
+        "sha256": "db2bde4db8a9df2aeacc8ed55a6c8460ca11b026d3c5b23bff82d3bd86a11079",
+        "bytes": 41207
+      },
+      "interchange_daily.csv": {
+        "sha256": "16a627ff60851a055d52ca4a0290b4c0c75c1473f98a9ceae2a89dbe30f51a2e",
+        "bytes": 332205
+      },
+      "data_quality.csv": {
+        "sha256": "38be824f9b202a05abed4bd0d4e20b34d49ffae2a28672b71c5aa54ef357c7e1",
+        "bytes": 5042
+      }
+    },
+    "note": "SIN é o agregado da fonte, arquivo separado; não somar com os quatro subsistemas. Sem dados de monitoramento ao vivo.",
+    "sqlite_stage_sha256": "78b8b3e3815a19556ad0b830bc677a7d46a90068487bdeca6566dc9d2ef7213e",
+    "sqlite_stage_note": "Hash da base elétrica antes da inclusão de tabelas analíticas derivadas em etapas posteriores."
+  }
+}

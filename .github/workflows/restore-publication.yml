@@ -1,0 +1,27 @@
+name: Restaurar SQLite validado da publicação
+on:
+  push:
+    paths:
+      - '.publication-staging/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restaurar bytes originais e verificar SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f .publication-staging/energy.sqlite.gz
+          gzip -dc .publication-staging/energy.sqlite.gz > data/energy.sqlite
+          printf '%s\n' 'd20aa6fa26e428ba68addf400c53b4d3081cf7e0c94f79ac264c68ed86f0ced1  data/energy.sqlite' '3a7a774bbd01069140ed31b6cee11874e1166049b1b38281d5fb22ac0a0d8bd8  index.html' | sha256sum -c -
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm .publication-staging/energy.sqlite.gz
+          git add data/energy.sqlite
+          git commit -m 'Restore original validated ONS SQLite file'
+          git push origin HEAD:main

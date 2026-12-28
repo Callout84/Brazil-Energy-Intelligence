@@ -1,0 +1,35 @@
+{
+  "historic_start": "2023-01-01",
+  "cutoff": "2025-12-31",
+  "horizon_days": 90,
+  "coverage_target_pct": 90,
+  "interval_rule": "absolute-error empirical marginal calibration; no aggregate bands",
+  "selection_metric": "development RMSE by subsystem",
+  "models": {
+    "N": "sazonal_semanal_7d",
+    "NE": "ridge_calendario",
+    "SE": "sazonal_anual_364d",
+    "S": "sazonal_anual_364d"
+  },
+  "blocks": {
+    "development": [
+      "2025-04-06",
+      "2025-07-04"
+    ],
+    "calibration": [
+      "2025-07-05",
+      "2025-10-02"
+    ],
+    "holdout": [
+      "2025-10-03",
+      "2025-12-31"
+    ]
+  },
+  "complete_load_days": {
+    "N": 1096,
+    "NE": 1096,
+    "SE": 1096,
+    "S": 1096
+  },
+  "method": "fixed origin per split, deploy-like 90-day prediction; historical data before origin only"
+}

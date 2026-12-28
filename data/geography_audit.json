@@ -1,0 +1,20 @@
+{
+  "source": "Natural Earth Admin-1 1:10m",
+  "license": "public domain",
+  "uf_count": 27,
+  "crs": "EPSG:4326",
+  "geometry_invalid_input": 1,
+  "outline_valid": true,
+  "display_sha256": "c5fd60c768d4434fcbd4f10b8fe3e61e995ce10f410c10490d89e8179c18e277",
+  "repaired_ufs": [
+    "GO"
+  ],
+  "bounds": [
+    -74.0185,
+    -33.7423,
+    -28.8771,
+    5.2672
+  ],
+  "sha256": "c17d4b05b21718c8af89521bac19ca7ccdf6de23a99d6dbb5ae0d01af23bfb13",
+  "role": "Reference outline only; no energy totals assigned to states."
+}

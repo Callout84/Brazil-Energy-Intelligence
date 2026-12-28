@@ -1,0 +1,19 @@
+{
+  "period": "2024-01–2024-12",
+  "n_months": 12,
+  "station": "Mirante de Santana, São Paulo, convencional 83781",
+  "subsystem_id": "SE",
+  "unit_precipitation": "mm/month",
+  "unit_energy": "MWh/day (monthly daily mean)",
+  "correlations": {
+    "avg_daily_load_mwh": {
+      "pearson": 0.5465698538336444,
+      "spearman": 0.4265734265734266
+    },
+    "avg_daily_hydro_mwh": {
+      "pearson": 0.7491344221309367,
+      "spearman": 0.6573426573426573
+    }
+  },
+  "limitation": "Local station versus subsystem aggregate, same month only; no hydrologic spatial linkage, seasonality and autocorrelation uncontrolled, no causal/inferential or forecast claim."
+}
