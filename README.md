@@ -28,7 +28,7 @@ A versão Electric Aurora apresenta uma central de controle futurista em HTML, c
 
 **[Arquivo HTML do dashboard](index.html)** — baixe o projeto e abra o arquivo no navegador. Funciona offline, sem servidor Python ativo.
 
-<!-- Inserir o link público do GitHub Pages após publicação e validação. -->
+**[⚡ Acessar dashboard interativo no GitHub Pages](https://callout84.github.io/Brazil-Energy-Intelligence/)** — publicado e validado sem autenticação.
 
 ## Dados e cobertura
 
@@ -116,7 +116,7 @@ O relatório da v1.1 registra **109 testes Python aprovados, 44/44 verificaçõe
 - [Fontes e licenças](docs/sources.md) · [Arquitetura Electric Aurora](docs/v1_1_architecture.md)
 - [Relatório de validação](docs/validation_report.md) · [Integração Excel / Power BI](docs/integration.md)
 
-**Limitações:** os intercâmbios são agregados históricos, não trajetórias de linhas físicas. MWmed e MWh representam grandezas distintas, e a diferença entre geração e carga não mede perdas ou déficit. O estudo climático local não permite inferência causal. A validação relatada é local/offline; a execução remota no Colab e o GitHub Pages público ainda dependem de confirmação.
+**Limitações:** os intercâmbios são agregados históricos, não trajetórias de linhas físicas. MWmed e MWh representam grandezas distintas, e a diferença entre geração e carga não mede perdas ou déficit. O estudo climático local não permite inferência causal. Além da validação local/offline, o GitHub Pages público foi validado sem autenticação: [11/11 verificações aprovadas](docs/public_pages_qa.json), incluindo filtros, CSV, mapa, simulador e responsividade. A execução remota no Colab ainda depende de confirmação.
 
 ## Sobre o autor
 

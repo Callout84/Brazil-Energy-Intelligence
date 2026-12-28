@@ -1,0 +1,85 @@
+{
+  "url": "https://callout84.github.io/Brazil-Energy-Intelligence/",
+  "public_session": true,
+  "html_sha256": "3a7a774bbd01069140ed31b6cee11874e1166049b1b38281d5fb22ac0a0d8bd8",
+  "passed": 11,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "Public HTTPS HTML 200 and SHA-256 identical to validated release",
+      "pass": true,
+      "detail": {
+        "bytes": 8452608,
+        "sha256": "3a7a774bbd01069140ed31b6cee11874e1166049b1b38281d5fb22ac0a0d8bd8"
+      }
+    },
+    {
+      "name": "assets/cover.png exact and decodable",
+      "pass": true,
+      "detail": {
+        "size": [
+          1600,
+          900
+        ],
+        "frames": 1
+      }
+    },
+    {
+      "name": "assets/demo.gif exact and decodable",
+      "pass": true,
+      "detail": {
+        "size": [
+          1920,
+          1080
+        ],
+        "frames": 156
+      }
+    },
+    {
+      "name": "Unauthenticated Chromium shows verified SIN 2025 KPIs and coincident peak",
+      "pass": true,
+      "detail": {
+        "peak_mwmed": 106148.66,
+        "days": 365
+      }
+    },
+    {
+      "name": "Electric Aurora CSS theme and four source colors",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Map contains four nodes and eight observed directions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Interactive map legend hides and restores direction",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Synchronized filters and actual CSV",
+      "pass": true,
+      "detail": {
+        "rows": 91,
+        "columns": 17
+      }
+    },
+    {
+      "name": "Interactive simulator preserves generation under substitution",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "All 8 modules traversed without JavaScript errors",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "Public mobile view without horizontal overflow",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}
